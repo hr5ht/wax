@@ -24,13 +24,23 @@ case "${1:-}" in
     *) print -u2 'Usage: ./build.sh [--compact]'; exit 2 ;;
 esac
 
-target="$(uname -m)-apple-macos14.0"
-xcrun swiftc -swift-version 5 -target "$target" -O -parse-as-library "${layout_flags[@]}" \
-    Shared/NowPlaying.swift App/main.swift -o "$app/Contents/MacOS/MusicWidget"
-xcrun swiftc -swift-version 5 -target "$target" -O -parse-as-library -application-extension \
-    "${layout_flags[@]}" \
-    -Xlinker -e -Xlinker _NSExtensionMain \
-    Shared/NowPlaying.swift Widget/MusicWidget.swift -o "$widget/Contents/MacOS/MusicWidgetExtension"
+# ARCHS="arm64 x86_64" builds one app for both kinds of Mac.
+archs=(${=ARCHS:-$(uname -m)})
+compile() {
+    local output="$1" slices=() jobs=()
+    shift
+    for arch in $archs; do
+        xcrun swiftc -swift-version 5 -target "$arch-apple-macos14.0" -O -parse-as-library \
+            "${layout_flags[@]}" "$@" -o "$output.$arch" &
+        jobs+=($!) slices+=("$output.$arch")
+    done
+    for job in $jobs; do wait $job; done
+    lipo -create $slices -output "$output"
+    rm -f -- $slices
+}
+compile "$app/Contents/MacOS/MusicWidget" Shared/NowPlaying.swift App/main.swift
+compile "$widget/Contents/MacOS/MusicWidgetExtension" -application-extension \
+    -Xlinker -e -Xlinker _NSExtensionMain Shared/NowPlaying.swift Widget/MusicWidget.swift
 
 codesign --force --sign - --entitlements Widget/Widget.entitlements "$widget"
 codesign --force --sign - --options runtime --entitlements App/App.entitlements "$app"

@@ -11,25 +11,17 @@ tucks back in when you pause. The background takes its color from each cover.
 - Follows whichever player is playing
 - Opens at login and runs without a window
 
-## Requirements
-
-- macOS 14 or later
-- Apple Music or Spotify desktop app
-- Xcode Command Line Tools (`xcode-select --install`)
-
 ## Install
 
-```sh
-./install.sh
-```
+1. Download **[Wax.dmg](https://github.com/hr5ht/wax/releases/latest/download/Wax.dmg)**.
+2. Open it and drag **Wax** to **Applications**.
+3. Open Wax. macOS blocks it the first time because it isn't notarized by Apple. Go to
+   **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+4. Start a track, and allow Automation access when macOS asks.
+5. Open **Notification Center → Edit Widgets** and add **Wax**.
 
-This builds Wax, moves it to Applications and opens it. Then:
-
-1. Start a track, and allow Automation access if macOS asks.
-2. Open **Notification Center → Edit Widgets** and add **Wax**.
-
-Use `./install.sh --compact` for a smaller layout that follows the system's light or dark
-appearance. To build without installing, run `./build.sh`; the app goes to `build/Wax.app`.
+Wax needs macOS 14 or later and the Apple Music or Spotify desktop app. It works on Apple
+silicon and Intel Macs.
 
 ## Good to know
 
@@ -43,6 +35,18 @@ appearance. To build without installing, run `./build.sh`; the app goes to `buil
 Wax has no account, analytics or server. It downloads Spotify covers from the address
 Spotify provides. If Apple Music doesn't supply a cover, Wax sends the title and artist to
 Apple's iTunes Search to find one.
+
+## Build from source
+
+You only need this to change the code. Install the Xcode Command Line Tools
+(`xcode-select --install`), then run one of these:
+
+- `./install.sh` builds Wax, moves it to Applications and opens it.
+- `./build.sh` only builds `build/Wax.app`.
+- `./release.sh` builds `build/Wax.dmg` for Apple silicon and Intel Macs.
+
+Add `--compact` to the first two for a smaller layout that follows the system's light or
+dark appearance.
 
 ## Project layout
 
