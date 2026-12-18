@@ -56,3 +56,7 @@ dark appearance.
 | `Widget/` | The widget |
 | `Shared/` | Data passed from the app to the widget |
 | `App/icon.swift` | Draws the icon; run `swift App/icon.swift` after editing it |
+
+## License
+
+[MIT](LICENSE)
