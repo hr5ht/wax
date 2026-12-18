@@ -1,6 +1,10 @@
+<img src="docs/icon.png" width="96" alt="Wax icon: a black record sliding out of a cream sleeve">
+
 # Wax
 
 A macOS widget that shows and controls what's playing in Apple Music and Spotify.
+
+<img src="docs/playing.png" width="520" alt="Wax playing a song, with the record sliding out from behind the album cover">
 
 The album cover sits in front of a vinyl record that slides out while music plays and
 tucks back in when you pause. The background takes its color from each cover.
@@ -10,6 +14,10 @@ tucks back in when you pause. The background takes its color from each cover.
 - Shows the title, artist and current audio output
 - Follows whichever player is playing
 - Opens at login and runs without a window
+
+| Paused | Color from the cover | Nothing playing |
+| --- | --- | --- |
+| <img src="docs/paused.png" alt="Paused: the record is tucked behind the cover"> | <img src="docs/color.png" alt="A yellow and red cover gives the widget a warm brown background"> | <img src="docs/idle.png" alt="No track: a full record with a play button as its label"> |
 
 ## Install
 
